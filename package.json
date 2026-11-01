@@ -1,0 +1,27 @@
+{
+  "name": "@ting-yu/arcade-core",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist","CHANGELOG.md"],
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ting-yu2025/arcade-core.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ting-yu2025/arcade-core/issues"
+  },
+  "homepage": "https://github.com/ting-yu2025/arcade-core#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
