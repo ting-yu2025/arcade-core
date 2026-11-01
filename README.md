@@ -8,7 +8,7 @@ Pure functions for 2048 game logic.
 - `canMove(board, direction)`: Returns true if moving in that direction changes the board.
 - `hasMoves(board)`: Returns true if the board can move in at least one direction.
 - `spawn(board, rng)`: Returns a new board with a 2 or 4 added to a random empty cell.
-
+- `scoreGained(board, direction)`: Returns the points earned by merges in that move.
 
 ## Install
 
@@ -31,3 +31,4 @@ const board = [
 const nextBoard = move(board, 'left');
 console.log(nextBoard[0]); // [4, 0, 0, 0]
 ```
+

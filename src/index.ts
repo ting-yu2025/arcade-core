@@ -6,22 +6,33 @@ function removeZeros(row: number[]): number[] {
 }
 
 
-function mergeLeft(row: number[]): number[] {
+type MergeResult = { row: number[]; points: number };
+
+function mergeLeftWithPoints(row: number[]): MergeResult {
     const values = removeZeros(row);
     const result: number[] = [];
+    let points = 0;
 
     for (let index = 0; index < values.length; index++) {
-        if (values[index] === values[index+1]) {
-            result.push(values[index]*2);
+        if (values[index] === values[index + 1]) {
+            const mergedValue = values[index] * 2;
+            result.push(mergedValue);
+            points += mergedValue;
             index++;
-        }else {
+        } else {
             result.push(values[index]);
         }
     }
-    while(result.length < row.length) {
+
+    while (result.length < row.length) {
         result.push(0);
     }
-    return result;
+
+    return { row: result, points };
+}
+
+function mergeLeft(row: number[]): number[] {
+    return mergeLeftWithPoints(row).row;
 }
 
 
@@ -135,4 +146,21 @@ export function spawn(board: Board, rng:() => number = Math.random):Board {
 
     nextBoard[position.row][position.col] = value;
     return nextBoard;
+}
+
+
+export function scoreGained(board: Board, direction: Direction): number {
+    let rows = board;
+
+    if (direction === 'up' || direction === 'down') {
+        rows = transpose(board);
+    }
+
+    let total = 0;
+
+    for (const row of rows) {
+        total += mergeLeftWithPoints(row).points;
+    }
+
+    return total;
 }
