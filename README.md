@@ -1,6 +1,6 @@
 # arcade-core
 
-Pure functions for 2048 game logic.
+Pure functions for 2048 and Battleship game logic. The package has no Svelte, Hono, or database dependency.
 
 ## Functions
 
@@ -31,4 +31,17 @@ const board = [
 const nextBoard = move(board, 'left');
 console.log(nextBoard[0]); // [4, 0, 0, 0]
 ```
+
+## Battleship
+
+`createRandomBoard(random = Math.random)` places a carrier (5), battleship (4), cruiser (3), submarine (3), and destroyer (2) on a 10×10 board. Pass a repeatable random function for tests.
+
+Coordinates use `x` for the column and `y` for the row, both starting at zero.
+
+- `isValidShot(board, x, y)` checks bounds and whether the square is untried.
+- `updateBoard(board, x, y)` returns a **new** board with a hit or miss recorded; it throws for an invalid or repeated shot.
+- `isGameComplete(board)` is true once every ship cell has been hit.
+- `getSunkShips(board)` lists ships whose every cell has been hit.
+
+The board contains the full hidden ship layout. A backend must filter it before sending an opponent's board to a player.
 

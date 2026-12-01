@@ -1,7 +1,7 @@
 {
   "name": "@ting-yu/arcade-core",
-  "version": "1.1.0",
-  "description": "",
+  "version": "1.2.0",
+  "description": "Pure 2048 and Battleship game rules for Ting-Yu's arcade",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
@@ -10,6 +10,7 @@
   ],
   "scripts": {
     "build": "tsc",
+    "test": "npm run build && node --test",
     "prepack": "npm run build"
   },
   "repository": {

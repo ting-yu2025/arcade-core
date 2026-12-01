@@ -8,3 +8,7 @@
 
 - Added the 2048 `move`, `canMove`, `hasMoves`, and `spawn` functions.
 - Added TypeScript type declarations.
+
+# 1.2.0
+
+- Added pure Battleship board creation, shooting, sunk ship, and game completion helpers.
