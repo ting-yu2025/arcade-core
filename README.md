@@ -1,6 +1,6 @@
 # arcade-core
 
-Pure functions for 2048 and Battleship game logic. The package has no Svelte, Hono, or database dependency.
+Pure functions for 2048, Battleship, and Liar's Dice. The package has no Svelte, Hono, or database dependency.
 
 ## Functions
 
@@ -44,4 +44,23 @@ Coordinates use `x` for the column and `y` for the row, both starting at zero.
 - `getSunkShips(board)` lists ships whose every cell has been hit.
 
 The board contains the full hidden ship layout. A backend must filter it before sending an opponent's board to a player.
+
+## Liar's Dice
+
+Each player begins with five dice. A bid names a quantity and a face; the next bid must raise the quantity, or keep the quantity and raise the face. Ones count as wild for bids on faces 2–6, but a bid on ones counts only ones. After a challenge, the loser loses one die; all remaining players reroll, and the loser starts the next round if still active. The last player with dice wins. This is the variant used in Project 4.
+
+- `rollDice(count, random)` rolls 0–5 dice. Pass a repeatable random function in tests.
+- `isHigherBid(bid, previousBid)` checks the bid order.
+- `countMatching(allDice, face)` counts matching dice, including wild ones.
+- `resolveChallenge(bid, allDice)` says whether the bid was true and whether the bidder or challenger loses.
+
+`DiceClientMessage` and `DiceServerMessage` are discriminated TypeScript unions shared by the frontend and API. Each message has a `type` and `payload`.
+
+## Check locally
+
+```bash
+npm ci
+npm run typecheck
+npm test
+```
 

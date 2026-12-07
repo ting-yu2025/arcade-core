@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Added pure Liar's Dice functions and shared WebSocket message types.
+- Kept all previous 2048 and Battleship exports, so both apps can upgrade together.
+
 ## 1.2.0
 
 - Added pure Battleship board creation, shooting, sunk ship, and game completion helpers.

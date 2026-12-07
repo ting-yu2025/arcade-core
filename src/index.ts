@@ -1,4 +1,6 @@
 export * from './battleship.js';
+export * from './liars-dice.js';
+export * from './dice-protocol.js';
 
 export type Board = number [][];
 export type Direction = 'left' | 'right' | 'up' | 'down';
