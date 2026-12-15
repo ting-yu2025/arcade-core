@@ -9,7 +9,7 @@ export type DiceView = {
   yourDice: number[];
   turnPlayerId: string | null;
   lastBid: { playerId: string; bid: Bid } | null;
-  lastChallenge: { challengerId: string; loserId: string; matching: number;
+  lastChallenge: { challengerId: string; loserId: string; bid: Bid; matching: number;
     dice: Record<string, number[]> } | null;
   winnerId: string | null;
 };

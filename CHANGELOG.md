@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- Include the challenged bid in Liar's Dice results so clients can explain the count.
+
 ## 1.3.0
 
 - Added pure Liar's Dice functions and shared WebSocket message types.
