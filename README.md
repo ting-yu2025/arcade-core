@@ -54,7 +54,7 @@ Each player begins with five dice. A bid names a quantity and a face; the next b
 - `countMatching(allDice, face)` counts matching dice, including wild ones.
 - `resolveChallenge(bid, allDice)` says whether the bid was true and whether the bidder or challenger loses.
 
-`DiceClientMessage` and `DiceServerMessage` are discriminated TypeScript unions shared by the frontend and API. Each message has a `type` and `payload`.
+`DiceClientMessage` and `DiceServerMessage` are discriminated TypeScript unions shared by the frontend and realtime service. Each message has a `type` and `payload`. A spectator view has `yourId: null` and an empty `yourDice` list. `ChatClientMessage` and `ChatServerMessage` describe the separate chat socket.
 
 ## Check locally
 

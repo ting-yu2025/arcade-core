@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0
+
+- Add spectator views with no private dice.
+- Share typed chat messages between the frontend and realtime service.
+
 ## 1.4.0
 
 - Include the challenged bid in Liar's Dice results so clients can explain the count.
