@@ -3,7 +3,7 @@ import type { Bid } from './liars-dice.js';
 export type DicePlayerView = { id: string; name: string; connected: boolean; diceCount: number };
 export type DiceView = {
   roomId: string;
-  yourId: string;
+  yourId: string | null;
   status: 'waiting' | 'playing' | 'finished';
   players: DicePlayerView[];
   yourDice: number[];
